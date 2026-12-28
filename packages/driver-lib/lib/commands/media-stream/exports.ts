@@ -2,6 +2,7 @@ import {errors} from 'appium/driver.js';
 
 import type {AndroidDriverConstraints} from '../../constraints.js';
 import type {AndroidDriver} from '../../driver.js';
+import {runCleanup} from '../../utils.js';
 import {BIDI_EVENT_NAME} from '../bidi/constants.js';
 import {hasSubscribers} from '../bidi/helpers.js';
 import {getCapabilities, queryVideoEncoders} from './capabilities.js';
@@ -168,12 +169,9 @@ export async function mobileStopMediaStream(this: AndroidDriver, streamId: strin
 export async function stopAllMediaStreams(this: AndroidDriver): Promise<void> {
   this._mediaStreamsClosed = true;
   const streams = [...(this._mediaStreams?.values() ?? [])];
-  const results = await Promise.allSettled(streams.map(async (stream) => await stream.stop('session ended')));
-  for (const result of results) {
-    if (result.status === 'rejected') {
-      this.log.warn(`Cannot stop media stream. Original error: ${String(result.reason)}`);
-    }
-  }
+  await Promise.all(
+    streams.map((stream) => runCleanup(this.log, 'stop media stream', () => stream.stop('session ended'))),
+  );
 }
 
 function validateOpts({
