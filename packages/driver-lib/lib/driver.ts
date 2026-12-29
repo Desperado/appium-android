@@ -407,15 +407,23 @@ class AndroidDriver<C extends AndroidDriverConstraints = AndroidDriverConstraint
   }
 
   override async deleteSession(sessionId?: string | null) {
-    await runCleanup(this.log, 'remove session WebSocket handlers', () => removeAllSessionWebSocketHandlers.call(this));
-    await runCleanup(this.log, 'stop media streams', () => stopAllMediaStreams.call(this));
-    await runCleanup(this.log, 'remove logcat listeners', () => this.adb?.logcat?.removeAllListeners());
-    await runCleanup(this.log, 'stop the logcat process', () => this.adb?.stopLogcat());
-    await runCleanup(this.log, 'remove the BiDi log listener', () => {
-      if (this._bidiServerLogListener) {
-        this.log.unwrap().off('log', this._bidiServerLogListener);
-      }
-    });
+    const steps = [
+      ['remove session WebSocket handlers', () => removeAllSessionWebSocketHandlers.call(this)],
+      ['stop media streams', () => stopAllMediaStreams.call(this)],
+      ['remove logcat listeners', () => this.adb?.logcat?.removeAllListeners()],
+      ['stop the logcat process', () => this.adb?.stopLogcat()],
+      [
+        'remove the BiDi log listener',
+        () => {
+          if (this._bidiServerLogListener) {
+            this.log.unwrap().off('log', this._bidiServerLogListener);
+          }
+        },
+      ],
+    ] as const;
+    for (const [action, step] of steps) {
+      await runCleanup(this.log, action, step);
+    }
     try {
       // Unlike the steps above, a failure here means the session was not deleted properly, so report it
       await super.deleteSession(sessionId);
