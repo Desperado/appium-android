@@ -4,7 +4,7 @@ import type {ExecError} from 'teen_process';
 
 import type {ADB} from '../adb.js';
 import {log} from '../logger.js';
-import type {SetPropOpts} from './types.js';
+import type {SetPropOpts, WifiState} from './types.js';
 
 const ANIMATION_SCALE_KEYS = [
   'animator_duration_scale',
@@ -306,7 +306,7 @@ export async function toggleGPSLocationProvider(this: ADB, enabled: boolean): Pr
  */
 export async function setHiddenApiPolicy(this: ADB, value: number | string, ignoreError = false): Promise<void> {
   try {
-    await this.shell(HIDDEN_API_POLICY_KEYS.map((k) => `settings put global ${k} ${value}`).join(';'));
+    await this.shellChunks((k) => ['settings', 'put', 'global', k, `${value}`], HIDDEN_API_POLICY_KEYS);
   } catch (e) {
     const err = e as Error;
     if (!ignoreError) {
@@ -328,7 +328,7 @@ export async function setHiddenApiPolicy(this: ADB, value: number | string, igno
  */
 export async function setDefaultHiddenApiPolicy(this: ADB, ignoreError = false): Promise<void> {
   try {
-    await this.shell(HIDDEN_API_POLICY_KEYS.map((k) => `settings delete global ${k}`).join(';'));
+    await this.shellChunks((k) => ['settings', 'delete', 'global', k], HIDDEN_API_POLICY_KEYS);
   } catch (e) {
     const err = e as Error;
     if (!ignoreError) {
@@ -572,13 +572,29 @@ export async function broadcastAirplaneMode(this: ADB, on: boolean): Promise<voi
 }
 
 /**
+ * Get the detailed state of WiFi on the device under test.
+ */
+export async function getWifiState(this: ADB): Promise<WifiState> {
+  switch (parseInt(await this.getSetting('global', 'wifi_on'), 10)) {
+    case 0:
+      return 'disabled';
+    case 2:
+      return 'enabledInAirplaneMode';
+    case 3:
+      // Android 8 and 9 keep this value after airplane mode is turned off, although WiFi is on again
+      return (await this.isAirplaneModeOn()) ? 'disabledByAirplaneMode' : 'enabled';
+    default:
+      return 'enabled';
+  }
+}
+
+/**
  * Check the state of WiFi on the device under test.
  *
- * @returns True if WiFi is enabled.
+ * @returns True if WiFi is enabled. WiFi that has been turned off by airplane mode counts as disabled.
  */
 export async function isWifiOn(this: ADB): Promise<boolean> {
-  const stdout = await this.getSetting('global', 'wifi_on');
-  return parseInt(stdout, 10) !== 0;
+  return ['enabled', 'enabledInAirplaneMode'].includes(await this.getWifiState());
   // Alternative for Android 11+:
   // return (await this.shell(['cmd', 'wifi', 'status']).stdout.includes('Wifi is enabled'));
 }

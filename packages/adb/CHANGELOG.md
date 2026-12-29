@@ -3,6 +3,90 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [18.0.10](https://github.com/appium/appium-android/compare/appium-adb@18.0.9...appium-adb@18.0.10) (2026-12-29)
+
+### Bug Fixes
+
+* **adb:** recognize launcher activities with separate INFO filters ([#307](https://github.com/appium/appium-android/issues/307)) ([0cae762](https://github.com/appium/appium-android/commit/0cae7623e31b0ed39659fdb73aaaee76740e6640))
+
+
+## [18.0.9](https://github.com/appium/appium-android/compare/appium-adb@18.0.8...appium-adb@18.0.9) (2026-12-28)
+
+### Bug Fixes
+
+* **adb:** resolve the launchable activity of apps with several launcher icons ([#305](https://github.com/appium/appium-android/issues/305)) ([31daf25](https://github.com/appium/appium-android/commit/31daf257353cc353a8f91ad54ab8c4bb0f19c984))
+
+
+## [18.0.8](https://github.com/appium/appium-android/compare/appium-adb@18.0.7...appium-adb@18.0.8) (2026-12-26)
+
+### Bug Fixes
+
+* report Wi-Fi as off when airplane mode has turned it off ([#262](https://github.com/appium/appium-android/issues/262)) ([044dd50](https://github.com/appium/appium-android/commit/044dd50273e72be883f2ceb69e59d0ea4345c5ca))
+
+
+## [18.0.7](https://github.com/appium/appium-android/compare/appium-adb@18.0.6...appium-adb@18.0.7) (2026-12-23)
+
+### Bug Fixes
+
+* **adb:** pass valid taskkill arguments in killAllEmulators on Windows ([#278](https://github.com/appium/appium-android/issues/278)) ([1ab2baf](https://github.com/appium/appium-android/commit/1ab2baf30f3c23f0cc4647335927b852fd8c62d0))
+
+
+## [18.0.6](https://github.com/appium/appium-android/compare/appium-adb@18.0.5...appium-adb@18.0.6) (2026-12-22)
+
+### Bug Fixes
+
+* **adb:** detect when adbd cannot run as root ([#271](https://github.com/appium/appium-android/issues/271)) ([73cac3c](https://github.com/appium/appium-android/commit/73cac3ce925571bdd3ce6ab6830723adc29e7803))
+
+
+## [18.0.5](https://github.com/appium/appium-android/compare/appium-adb@18.0.4...appium-adb@18.0.5) (2026-12-21)
+
+### Bug Fixes
+
+* **adb:** parse aapt and aapt2 output with LF or CRLF ([#263](https://github.com/appium/appium-android/issues/263)) ([c411895](https://github.com/appium/appium-android/commit/c4118955e86760acf98603fd7f4755d4aa679b3f))
+
+
+## [18.0.4](https://github.com/appium/appium-android/compare/appium-adb@18.0.3...appium-adb@18.0.4) (2026-12-21)
+
+### Bug Fixes
+
+* **adb:** pull base.apk of apps installed from split APKs ([#270](https://github.com/appium/appium-android/issues/270)) ([22b8e97](https://github.com/appium/appium-android/commit/22b8e97bf60d0cb44e9c71368eb46f501432fd4d))
+
+
+## [18.0.3](https://github.com/appium/appium-android/compare/appium-adb@18.0.2...appium-adb@18.0.3) (2026-12-21)
+
+### Bug Fixes
+
+* **adb:** read full permission names from dumpsys output ([#261](https://github.com/appium/appium-android/issues/261)) ([5899f89](https://github.com/appium/appium-android/commit/5899f8938b7c208a35b8a1081319bb9dc07810ec))
+
+
+## [18.0.2](https://github.com/appium/appium-android/compare/appium-adb@18.0.1...appium-adb@18.0.2) (2026-12-20)
+
+### Bug Fixes
+
+* **adb:** stop unpacking .apks bundles again for every missing split ([#260](https://github.com/appium/appium-android/issues/260)) ([4be1383](https://github.com/appium/appium-android/commit/4be13836cc37434f35e4d93c63963c3adecb6265))
+
+
+## [18.0.1](https://github.com/appium/appium-android/compare/appium-adb@18.0.0...appium-adb@18.0.1) (2026-12-19)
+
+### Bug Fixes
+
+* split adb output on both LF and CRLF line endings ([#258](https://github.com/appium/appium-android/issues/258)) ([dbda2d1](https://github.com/appium/appium-android/commit/dbda2d15668a43a3a04096f349fd504161aba83a))
+
+
+## [18.0.0](https://github.com/appium/appium-android/compare/appium-adb@17.3.3...appium-adb@18.0.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+* **adb:** &#x60;quoteArgs&#x60; now defaults to &#x60;true&#x60;. Callers that pass a
+shell expression (pipes, globs, redirects, &#x60;&amp;&amp;&#x60;, command substitution)
+must either pass &#x60;quoteArgs: false&#x60; or split the command into an
+argument array, optionally wrapped as &#x60;[&#x27;sh&#x27;, &#x27;-c&#x27;, script, &#x27;sh&#x27;, ...values]&#x60;.
+
+### Features
+
+* **adb:** quote shell arguments by default ([#250](https://github.com/appium/appium-android/issues/250)) ([157a646](https://github.com/appium/appium-android/commit/157a6465792708e64db43c991b416f03ba8defcc))
+
+
 ## [17.3.3](https://github.com/appium/appium-android/compare/appium-adb@17.3.2...appium-adb@17.3.3) (2026-12-12)
 
 ### Bug Fixes

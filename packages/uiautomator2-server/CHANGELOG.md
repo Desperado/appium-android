@@ -3,6 +3,168 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.10.6](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.5...appium-uiautomator2-server@11.10.6) (2026-12-29)
+
+### Bug Fixes
+
+* **uiautomator2-server:** handle alerts if unimportant views are ignored ([#303](https://github.com/appium/appium-android/issues/303)) ([5be8225](https://github.com/appium/appium-android/commit/5be82252e8bfb31f33700787e75cc2568fc1e621))
+
+
+## [11.10.5](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.4...appium-uiautomator2-server@11.10.5) (2026-12-29)
+
+### Bug Fixes
+
+* **uiautomator2-server:** preserve W3C touch state and tick order across requests ([#291](https://github.com/appium/appium-android/issues/291)) ([e9600a9](https://github.com/appium/appium-android/commit/e9600a932d7b37ff7f64250b1f51b31c99f99088)), references [#295](https://github.com/appium/appium-android/issues/295)
+
+
+## [11.10.4](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.3...appium-uiautomator2-server@11.10.4) (2026-12-29)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.10.3](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.2...appium-uiautomator2-server@11.10.3) (2026-12-28)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.10.2](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.1...appium-uiautomator2-server@11.10.2) (2026-12-28)
+
+### Bug Fixes
+
+* **uiautomator2-server:** detect alerts without a title ([#287](https://github.com/appium/appium-android/issues/287)) ([f77985c](https://github.com/appium/appium-android/commit/f77985cb450cc979843296d6a51478b88e458c7f))
+
+
+## [11.10.1](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.10.0...appium-uiautomator2-server@11.10.1) (2026-12-26)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.10.0](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.9.1...appium-uiautomator2-server@11.10.0) (2026-12-25)
+
+### Features
+
+* **uiautomator2-server:** limit the time and memory of an XPath 2.0 query ([#282](https://github.com/appium/appium-android/issues/282)) ([3082ef4](https://github.com/appium/appium-android/commit/3082ef43c65b801584b679abc67f8b03c3feacda))
+
+
+## [11.9.1](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.9.0...appium-uiautomator2-server@11.9.1) (2026-12-23)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.9.0](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.8.0...appium-uiautomator2-server@11.9.0) (2026-12-23)
+
+### Features
+
+* **uiautomator2-server:** keep web element names matchable on Chrome 150+ ([#269](https://github.com/appium/appium-android/issues/269)) ([a321714](https://github.com/appium/appium-android/commit/a321714bc866c62b97c74fcd5ed932c9fe5686f6))
+
+### Bug Fixes
+
+* **uiautomator2-server:** do not type the dots of a masked password in sendKeys ([#280](https://github.com/appium/appium-android/issues/280)) ([666cd4b](https://github.com/appium/appium-android/commit/666cd4b757d4ca69c424956bf0b63b121cc1c919))
+
+
+## [11.8.0](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.23...appium-uiautomator2-server@11.8.0) (2026-12-23)
+
+### Features
+
+* **uiautomator2-server:** add the elementsCacheOverflowPolicy setting ([#277](https://github.com/appium/appium-android/issues/277)) ([bb75990](https://github.com/appium/appium-android/commit/bb75990bc7b21b10a64194ee154acbf490fe82b4))
+
+
+## [11.7.23](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.22...appium-uiautomator2-server@11.7.23) (2026-12-22)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.22](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.21...appium-uiautomator2-server@11.7.22) (2026-12-22)
+
+### Bug Fixes
+
+* **uiautomator2-server:** return only as many found elements as the cache holds ([#273](https://github.com/appium/appium-android/issues/273)) ([99f4311](https://github.com/appium/appium-android/commit/99f4311fb7ec62f0da30a6e251c17fa3ee3b4450))
+
+
+## [11.7.21](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.20...appium-uiautomator2-server@11.7.21) (2026-12-21)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.20](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.19...appium-uiautomator2-server@11.7.20) (2026-12-21)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.19](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.18...appium-uiautomator2-server@11.7.19) (2026-12-21)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.18](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.17...appium-uiautomator2-server@11.7.18) (2026-12-21)
+
+### Performance Improvements
+
+* **uiautomator2-server:** select snapshot attributes once per tree ([#266](https://github.com/appium/appium-android/issues/266)) ([d5d6cff](https://github.com/appium/appium-android/commit/d5d6cffac90408ecea5fe61a4e88dfa6f58f6d93))
+
+
+## [11.7.17](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.16...appium-uiautomator2-server@11.7.17) (2026-12-20)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.16](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.15...appium-uiautomator2-server@11.7.16) (2026-12-19)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
+## [11.7.15](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.14...appium-uiautomator2-server@11.7.15) (2026-12-18)
+
+### Miscellaneous Chores
+
+* **gradle:** update gradle-dependencies ([#255](https://github.com/appium/appium-android/issues/255)) ([001949b](https://github.com/appium/appium-android/commit/001949bb219372431216e9447ed45d7378dfae6b))
+
+
+## [11.7.14](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.13...appium-uiautomator2-server@11.7.14) (2026-12-18)
+
+### Bug Fixes
+
+* **uiautomator2-server:** stop class chain walks at a cycle of children ([#257](https://github.com/appium/appium-android/issues/257)) ([c9f0b87](https://github.com/appium/appium-android/commit/c9f0b8787aacf5216d400dfe1622bc483a842f06))
+
+
+## [11.7.13](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.12...appium-uiautomator2-server@11.7.13) (2026-12-17)
+
+**Note:** Version bump only for package appium-uiautomator2-server
+
+
+
+
+
 ## [11.7.12](https://github.com/appium/appium-android/compare/appium-uiautomator2-server@11.7.11...appium-uiautomator2-server@11.7.12) (2026-12-14)
 
 ### Miscellaneous Chores

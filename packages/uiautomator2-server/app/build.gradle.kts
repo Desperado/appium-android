@@ -36,7 +36,7 @@ val buildTime = BuildConfigField(
 
 android {
     namespace = "io.appium.uiautomator2.test"
-    compileSdk = 34
+    compileSdk = 36
     defaultConfig {
         applicationId = "io.appium.uiautomator2"
         minSdk = 26
@@ -139,6 +139,7 @@ dependencies {
     // Dependencies using the version catalog (libs)
     implementation(libs.bundles.androix.test)
     implementation(libs.uiautomator)
+    implementation(libs.androidx.core)
     implementation(libs.gson)
     implementation(libs.bundles.netty.core)
     implementation(libs.bundles.netty.http)

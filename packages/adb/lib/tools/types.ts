@@ -61,13 +61,8 @@ export interface LogcatOpts {
 export interface ResolveActivityOptions {
   /**
    * Whether to prefer `cmd` tool usage for
-   * launchable activity name detection. It might be useful to disable it if
-   * `cmd package resolve-activity` returns 'android/com.android.internal.app.ResolverActivity',
-   * which means the app has no default handler set in system settings.
-   * See https://github.com/appium/appium/issues/17128 for more details.
-   * This option has no effect if the target Android version is below 24 as there
-   * the corresponding `cmd` subcommand is not implemented and dumpsys usage is the only
-   * possible way to detect the launchable activity name.
+   * launchable activity name detection. If it is disabled then the name is parsed
+   * from the `dumpsys package` output, which also lists disabled activities.
    * `true` by default.
    */
   preferCmd?: boolean;
@@ -358,6 +353,12 @@ export interface KeyboardState {
    */
   canCloseKeyboard: boolean;
 }
+
+/**
+ * - `disabledByAirplaneMode`: Android turns WiFi on again after airplane mode is turned off
+ * - `enabledInAirplaneMode`: WiFi has been enabled while airplane mode is on
+ */
+export type WifiState = 'disabled' | 'enabled' | 'disabledByAirplaneMode' | 'enabledInAirplaneMode';
 
 export type InstallState =
   | 'unknown'
@@ -703,10 +704,11 @@ export interface SpecialAdbExecOptions {
 export interface ShellExecOptions {
   /**
    * Quote each command argument as literal data for the device shell.
-   * Pass unquoted arguments when enabled. A string command is treated as one
-   * literal argument; use an array for an executable and its arguments.
-   * Defaults to false for compatibility with existing shell expressions.
-   * TODO: Enable by default in the next breaking release.
+   * Pass unquoted arguments. A string command is treated as one literal
+   * argument; use an array for an executable and its arguments.
+   * Defaults to true. Set it to false only for a trusted constant shell
+   * expression (pipes, redirections, globs); never interpolate client data into it.
+   * Not setting it for a string that contains whitespace or shell syntax logs a warning.
    */
   quoteArgs?: boolean;
   /**

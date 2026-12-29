@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.2.14](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.13...appium-chromedriver@11.2.14) (2026-12-28)
+
+### Bug Fixes
+
+* **chromedriver:** keep autodownload working without legacy release notes ([#292](https://github.com/appium/appium-android/issues/292)) ([966c6a7](https://github.com/appium/appium-android/commit/966c6a7ce162e5fdee9971ee215b39d2ab41730b))
+
+
+## [11.2.13](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.12...appium-chromedriver@11.2.13) (2026-12-22)
+
+### Miscellaneous Chores
+
+* **chromedriver:** Edge WebDriver Checksums Bump to v159.0.4402.72 ([#274](https://github.com/appium/appium-android/issues/274)) ([cc1f5e9](https://github.com/appium/appium-android/commit/cc1f5e91fc7bfe20c046b35e08d8b1d0c3a0ba9c))
+
+
+## [11.2.12](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.11...appium-chromedriver@11.2.12) (2026-12-19)
+
+### Miscellaneous Chores
+
+* **chromedriver:** Edge WebDriver Checksums Bump to v159.0.4402.70 ([#259](https://github.com/appium/appium-android/issues/259)) ([8120b6a](https://github.com/appium/appium-android/commit/8120b6a0f0309b56aa4fc4caab64f54c9ce48ad5))
+
+
+## [11.2.11](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.10...appium-chromedriver@11.2.11) (2026-12-18)
+
+### Miscellaneous Chores
+
+* **chromedriver:** ChromeDriver Bump to v159.0.8154.112 ([#256](https://github.com/appium/appium-android/issues/256)) ([349238a](https://github.com/appium/appium-android/commit/349238afe81b5efcb4ad0a1df67c7494dd3b2719))
+
+
+## [11.2.10](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.9...appium-chromedriver@11.2.10) (2026-12-17)
+
+### Miscellaneous Chores
+
+* **chromedriver:** ChromeDriver Bump to v159.0.8154.107 ([#251](https://github.com/appium/appium-android/issues/251)) ([84daf74](https://github.com/appium/appium-android/commit/84daf74a33a634c0662a30bed024e7c25bda5208))
+
+
 ## [11.2.9](https://github.com/appium/appium-android/compare/appium-chromedriver@11.2.8...appium-chromedriver@11.2.9) (2026-12-12)
 
 ### Miscellaneous Chores

@@ -35,6 +35,7 @@ const MIN_TARGET_SDK_WITH_RUNTIME_PERMS = 23;
 const RESOLVER_ACTIVITY_NAME = 'android/com.android.internal.app.ResolverActivity';
 const MAIN_ACTION = 'android.intent.action.MAIN';
 const LAUNCHER_CATEGORY = 'android.intent.category.LAUNCHER';
+const INFO_CATEGORY = 'android.intent.category.INFO';
 const SAFE_COMPONENT_NAME_PATTERN = /^[\p{L}0-9._$/,*-]+$/u;
 
 // Public methods
@@ -68,6 +69,8 @@ export function isValidClass(this: ADB, classString: string): boolean {
  * Fetches the fully qualified name of the launchable activity for the
  * given package. It is expected the package is already installed on
  * the device under test.
+ * If the package has several launcher activities and Android cannot choose between them
+ * then the first INFO result that is also a launcher is preferred over the first launcher.
  *
  * @param pkg - The target package identifier
  * @param opts - Options for resolving the activity
@@ -113,12 +116,17 @@ export async function resolveLaunchableActivity(
     outputFormat: this.EXEC_OUTPUT_FORMAT.FULL,
     quoteArgs: true,
   });
-  for (const line of (stdout || '').split('\n').map((x) => x.trim())) {
-    if (this.isValidClass(line)) {
-      return line;
-    }
+  const [activityName] = parseComponentNames(stdout);
+  if (!activityName) {
+    throw new Error(`Unable to resolve the launchable activity of '${pkg}'. Original error: ${stderr || stdout}`);
   }
-  throw new Error(`Unable to resolve the launchable activity of '${pkg}'. Original error: ${stderr || stdout}`);
+  if (activityName !== RESOLVER_ACTIVITY_NAME) {
+    return activityName;
+  }
+
+  // https://github.com/appium/appium/issues/17128
+  log.debug(`'${pkg}' has several launcher activities and Android cannot choose between them`);
+  return (await findLauncherActivity(this, pkg)) ?? (await this.resolveLaunchableActivity(pkg, {preferCmd: false}));
 }
 
 /**
@@ -376,6 +384,10 @@ export async function getPackageInfo(this: ADB, pkg: string): Promise<AppInfo> {
 /**
  * Fetches base.apk of the given package to the local file system
  *
+ * For apps installed from split APKs (app bundles) only base.apk is fetched. Resources that the
+ * bundle keeps in configuration splits, such as translations in `split_config.<lang>.apk`,
+ * are not part of it.
+ *
  * @param pkg - The package identifier (must be already installed on the device)
  * @param tmpDir - The destination folder path
  * @returns Full path to the downloaded file
@@ -388,7 +400,19 @@ export async function pullApk(this: ADB, pkg: string, tmpDir: string): Promise<s
     throw new Error(`Cannot pull the .apk package for '${pkg}'. Original error: ${stdout}`);
   }
 
-  const remotePath = stdout.replace(packageMarker, '');
+  // Apps installed from split APKs print one `package:` line per APK
+  const remotePaths = stdout
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith(packageMarker))
+    .map((line) => line.slice(packageMarker.length));
+  const remotePath = remotePaths.find((p) => path.posix.basename(p) === 'base.apk') ?? remotePaths[0];
+  if (remotePaths.length > 1) {
+    log.info(
+      `'${pkg}' is installed from ${remotePaths.length} split APKs. Only '${path.posix.basename(remotePath)}' ` +
+        `is pulled, so resources kept in configuration splits (for example translations) are not included`,
+    );
+  }
   const tmpApp = path.resolve(tmpDir, `${pkg}.apk`);
   await this.pull(remotePath, tmpApp);
   log.debug(`Pulled app for package '${pkg}' to '${tmpApp}'`);
@@ -405,16 +429,7 @@ export async function pullApk(this: ADB, pkg: string, tmpDir: string): Promise<s
  */
 export async function activateApp(this: ADB, appId: string): Promise<void> {
   log.debug(`Activating '${appId}'`);
-  let activityName = await this.resolveLaunchableActivity(appId);
-  if (activityName === RESOLVER_ACTIVITY_NAME) {
-    // https://github.com/appium/appium/issues/17128
-    log.debug(
-      `The launchable activity name of '${appId}' was resolved to '${activityName}'. ` +
-        `Switching the resolver to not use cmd`,
-    );
-    activityName = await this.resolveLaunchableActivity(appId, {preferCmd: false});
-  }
-
+  const activityName = await this.resolveLaunchableActivity(appId);
   const stdout = await this.shell(
     [
       'am',
@@ -1013,7 +1028,10 @@ export function extractMatchingPermissions(
   const groupPatternByName = (groupName: string) =>
     new RegExp(`^(\\s*${util.escapeRegExp(groupName)} permissions:[\\s\\S]+)`, 'm');
   const indentPattern = /\S|$/;
-  const permissionNamePattern = /android\.\w*\.?permission\.\w+/;
+  // Each line of a group starts with the full permission name, optionally followed by
+  // a colon and attributes. Android does not validate the format of permission names,
+  // so app-defined ones may have any shape (e.g. com.android.vending.BILLING or MY_PERMISSION)
+  const permissionNamePattern = /^\s*([^\s:]+)/;
   const grantedStatePattern = /\bgranted=(\w+)/;
   const result: Array<{permission: string; granted?: boolean}> = [];
   for (const groupName of groupNames) {
@@ -1039,7 +1057,7 @@ export function extractMatchingPermissions(
         continue;
       }
       const item: {permission: string; granted?: boolean} = {
-        permission: permissionNameMatch[0],
+        permission: permissionNameMatch[1],
       };
       const grantedStateMatch = grantedStatePattern.exec(line);
       if (grantedStateMatch) {
@@ -1100,6 +1118,48 @@ export async function listAppProcessIds(this: ADB, pkg: string): Promise<number[
  */
 export async function isAppRunning(this: ADB, pkg: string): Promise<boolean> {
   return !util.isEmpty(await this.listAppProcessIds(pkg));
+}
+
+/**
+ * Finds the launcher activity which represents the given package.
+ * Follows `PackageManager.getLaunchIntentForPackage`, but only considers launcher activities.
+ * Disabled activities are not included, unlike in the _dumpsys package_ output.
+ *
+ * @param adb - The ADB instance to run the queries with
+ * @param pkg - The target package identifier
+ * @returns Fully qualified activity name or _undefined_ if there are no launcher activities
+ */
+async function findLauncherActivity(adb: ADB, pkg: string): Promise<string | undefined> {
+  async function queryActivities(category: string): Promise<string[]> {
+    const stdout = await adb.shell(
+      ['cmd', 'package', 'query-activities', '--brief', '--components', '-a', MAIN_ACTION, '-c', category, pkg],
+      {quoteArgs: true},
+    );
+    return parseComponentNames(stdout);
+  }
+
+  const launchers = await queryActivities(LAUNCHER_CATEGORY);
+  if (launchers.length < 2) {
+    return launchers[0];
+  }
+
+  // A single query would require both categories in the same intent filter.
+  const launcherNames = new Set(launchers);
+  const infoActivities = await queryActivities(INFO_CATEGORY);
+  return infoActivities.find((name) => launcherNames.has(name)) ?? launchers[0];
+}
+
+/**
+ * Parses component names in the order returned by the package manager.
+ *
+ * @param stdout - The output of the `cmd package` tool
+ * @returns The matching component names
+ */
+function parseComponentNames(stdout: string): string[] {
+  return (stdout || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => matchComponentName(line));
 }
 
 /**

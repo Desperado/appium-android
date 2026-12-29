@@ -3,6 +3,180 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [17.0.20](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.19...appium-android-driver@17.0.20) (2026-12-29)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.19](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.18...appium-android-driver@17.0.19) (2026-12-28)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.18](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.17...appium-android-driver@17.0.18) (2026-12-28)
+
+### Bug Fixes
+
+* **driver-lib:** apply unlock capabilities as defaults of mobile: unlock ([#288](https://github.com/appium/appium-android/issues/288)) ([5b39542](https://github.com/appium/appium-android/commit/5b39542c1d61eb5aa20298070cba36efd15729a5))
+
+
+## [17.0.17](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.16...appium-android-driver@17.0.17) (2026-12-28)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.16](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.15...appium-android-driver@17.0.16) (2026-12-27)
+
+### Bug Fixes
+
+* **driver-lib:** warn when a failed start discards the previous screen recording ([#286](https://github.com/appium/appium-android/issues/286)) ([9e6c163](https://github.com/appium/appium-android/commit/9e6c16338d4f00b5784dcd76ebdf344969ebd5d0))
+
+
+## [17.0.15](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.14...appium-android-driver@17.0.15) (2026-12-27)
+
+### Bug Fixes
+
+* **driver-lib:** recover from a failed screen recording start ([#283](https://github.com/appium/appium-android/issues/283)) ([edc32d3](https://github.com/appium/appium-android/commit/edc32d3e4d15cac68b33397da46f808be720bb3a))
+
+
+## [17.0.14](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.13...appium-android-driver@17.0.14) (2026-12-26)
+
+### Bug Fixes
+
+* report Wi-Fi as off when airplane mode has turned it off ([#262](https://github.com/appium/appium-android/issues/262)) ([044dd50](https://github.com/appium/appium-android/commit/044dd50273e72be883f2ceb69e59d0ea4345c5ca))
+
+
+## [17.0.13](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.12...appium-android-driver@17.0.13) (2026-12-24)
+
+### Bug Fixes
+
+* **driver-lib:** reconnect to a web view after a failed Chromedriver restart ([#281](https://github.com/appium/appium-android/issues/281)) ([e8ece3d](https://github.com/appium/appium-android/commit/e8ece3d225aad7209373f5af770cca81e5a27cd5))
+
+
+## [17.0.12](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.11...appium-android-driver@17.0.12) (2026-12-23)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.11](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.10...appium-android-driver@17.0.11) (2026-12-22)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.10](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.9...appium-android-driver@17.0.10) (2026-12-22)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.9](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.8...appium-android-driver@17.0.9) (2026-12-21)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.8](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.7...appium-android-driver@17.0.8) (2026-12-21)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.7](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.6...appium-android-driver@17.0.7) (2026-12-21)
+
+### Bug Fixes
+
+* **driver-lib:** copy driver options without structuredClone for Chromedriver sessions ([#267](https://github.com/appium/appium-android/issues/267)) ([4fc6db8](https://github.com/appium/appium-android/commit/4fc6db825733af43e5126d93a36cbea56ae49522))
+
+
+## [17.0.6](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.5...appium-android-driver@17.0.6) (2026-12-21)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.5](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.4...appium-android-driver@17.0.5) (2026-12-20)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.4](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.3...appium-android-driver@17.0.4) (2026-12-19)
+
+### Bug Fixes
+
+* split adb output on both LF and CRLF line endings ([#258](https://github.com/appium/appium-android/issues/258)) ([dbda2d1](https://github.com/appium/appium-android/commit/dbda2d15668a43a3a04096f349fd504161aba83a))
+
+
+## [17.0.3](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.2...appium-android-driver@17.0.3) (2026-12-19)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.2](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.1...appium-android-driver@17.0.2) (2026-12-18)
+
+### Bug Fixes
+
+* **driver-lib:** stop rewriting the image injection config on every call ([#253](https://github.com/appium/appium-android/issues/253)) ([9eca613](https://github.com/appium/appium-android/commit/9eca613aca82c438e9c7597fc1dbc54019641638))
+
+
+## [17.0.1](https://github.com/appium/appium-android/compare/appium-android-driver@17.0.0...appium-android-driver@17.0.1) (2026-12-18)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
+## [17.0.0](https://github.com/appium/appium-android/compare/appium-android-driver@16.5.8...appium-android-driver@17.0.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+* **adb:** &#x60;quoteArgs&#x60; now defaults to &#x60;true&#x60;. Callers that pass a
+shell expression (pipes, globs, redirects, &#x60;&amp;&amp;&#x60;, command substitution)
+must either pass &#x60;quoteArgs: false&#x60; or split the command into an
+argument array, optionally wrapped as &#x60;[&#x27;sh&#x27;, &#x27;-c&#x27;, script, &#x27;sh&#x27;, ...values]&#x60;.
+
+### Features
+
+* **adb:** quote shell arguments by default ([#250](https://github.com/appium/appium-android/issues/250)) ([157a646](https://github.com/appium/appium-android/commit/157a6465792708e64db43c991b416f03ba8defcc))
+
+
+## [16.5.8](https://github.com/appium/appium-android/compare/appium-android-driver@16.5.7...appium-android-driver@16.5.8) (2026-12-17)
+
+**Note:** Version bump only for package appium-android-driver
+
+
+
+
+
 ## [16.5.7](https://github.com/appium/appium-android/compare/appium-android-driver@16.5.6...appium-android-driver@16.5.7) (2026-12-15)
 
 **Note:** Version bump only for package appium-android-driver
